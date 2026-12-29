@@ -1,4 +1,4 @@
-# PromoConnect
+# PromoPitch
 
 A Python/Flask + SQLite marketplace where campaign creators publish promotion opportunities and promoters pitch proposals. No AI/ML, no agents, no social-media API integrations, and no file uploads.
 
