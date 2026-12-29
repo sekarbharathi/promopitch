@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Leave a review{% endblock %}{% block content %}
+<div class="form-wrap"><p class="eyebrow">Completed collaboration</p><h1>Leave a review</h1><p class="muted">Share honest feedback about working together on {{ campaign.title }}.</p><form method="post" class="panel"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><label>Rating<select name="rating" required><option value="">Choose rating</option>{% for n in range(5,0,-1) %}<option value="{{ n }}">{{ n }} / 5</option>{% endfor %}</select></label><label>Your review<textarea name="comment" rows="5" maxlength="1000" required></textarea></label><button class="button">Submit review</button></form></div>
+{% endblock %}

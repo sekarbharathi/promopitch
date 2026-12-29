@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Collaboration workspace{% endblock %}{% block content %}
+<p class="eyebrow">Accepted collaboration</p><h1>{{ pitch.campaign_title }}</h1><p class="muted">Promoter: {{ pitch.promoter_name }}</p>
+<div class="panel"><h2>Agreed proposal</h2><p>{{ pitch.proposal }}</p><p><b>Deliverables:</b> {{ pitch.deliverables }}</p><p><b>Agreed requested amount:</b> €{{ '%.2f'|format(pitch.requested_budget) }}</p></div>
+<h2 class="spaced">Messages</h2><div class="messages">{% for m in messages %}<div class="message {% if m.sender_id==current_user.id %}mine{% endif %}"><b>{{ m.sender_name }}</b><p>{{ m.body }}</p><small>{{ m.created_at[:16].replace('T',' ') }} UTC</small></div>{% else %}<p class="muted">No messages yet. Start the conversation.</p>{% endfor %}</div>
+<form method="post" class="panel"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><label>Send a message<textarea name="body" rows="3" maxlength="2000" required></textarea></label><button class="button">Send message</button></form>
+{% endblock %}

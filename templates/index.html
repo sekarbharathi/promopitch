@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}PromoConnect – Find your next collaboration{% endblock %}
+{% block content %}
+<section class="hero">
+  <div><p class="eyebrow">A marketplace for collaborations</p><h1>Good promotions start with the right people.</h1>
+  <p class="lead">Publish a campaign, receive pitches from creators and promoters, and choose the collaboration that fits your idea.</p>
+  <div class="actions"><a class="button" href="{{ url_for('campaigns') }}">Explore campaigns</a><a class="button secondary" href="{{ url_for('register') }}">Create an account</a></div></div>
+  <div class="hero-card"><div class="hero-icon">✳</div><h3>One place for both sides.</h3><p>Campaign creators share opportunities. Promoters pitch their approach. Both sides manage the work together.</p><div class="mini-stats"><span><b>01</b> Publish</span><span><b>02</b> Pitch</span><span><b>03</b> Collaborate</span></div></div>
+</section>
+<div class="section-head"><div><p class="eyebrow">Opportunities</p><h2>Recently published campaigns</h2></div><a href="{{ url_for('campaigns') }}">View all →</a></div>
+<div class="cards">
+{% for c in campaigns %}<article class="campaign-card"><div class="card-top"><span class="tag">{{ c.category }}</span><span class="muted">{{ c.location }}</span></div><h3><a href="{{ url_for('campaign_detail',campaign_id=c.id) }}">{{ c.title }}</a></h3><p>{{ c.description[:150] }}{% if c.description|length>150 %}…{% endif %}</p><div class="card-meta"><span>Budget <b>€{{ '%.2f'|format(c.budget) }}</b></span><span>{{ c.pitch_count }} pitches</span></div><div class="card-bottom"><span>By {{ c.owner_name }}</span><span>Due {{ c.deadline }}</span></div></article>
+{% else %}<div class="empty">No campaigns yet. Be the first to publish one.</div>{% endfor %}
+</div>
+{% endblock %}

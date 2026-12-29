@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Submit a pitch{% endblock %}{% block content %}
+<div class="form-wrap wide"><p class="eyebrow">Your proposal</p><h1>Pitch: {{ campaign.title }}</h1><p class="muted">Explain why you are a good fit and what you would deliver.</p>
+<form method="post" class="panel"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><label>Your promotional idea<textarea name="proposal" rows="6" minlength="20" maxlength="3000" required>{{ existing.proposal if existing else '' }}</textarea></label><label>Deliverables<textarea name="deliverables" rows="3" maxlength="1000" required placeholder="e.g. One 30-second video and two stories"></textarea></label><label>Your requested compensation (€)<input type="number" name="requested_budget" min="0" step="0.01" required value="{{ existing.requested_budget if existing else '' }}"></label><button class="button">Submit pitch</button></form></div>
+{% endblock %}

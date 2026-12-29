@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block title %}Error {{ code }}{% endblock %}{% block content %}<div class="form-wrap"><p class="eyebrow">Something went wrong</p><h1>{{ code }}</h1><p>{{ message }}</p><a class="button" href="{{ url_for('index') }}">Back home</a></div>{% endblock %}
